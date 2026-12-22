@@ -97,24 +97,7 @@ def check_seats():
 
     return available_sessions
 
-def main():
-    for i in range(CHECKS_PER_RUN):
-        timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-        print(f"[{timestamp}] Check {i + 1}/{CHECKS_PER_RUN}: Checking CISIA CEnT-S calendar...")
 
-        available = check_seats()
-        if available:
-            print(f"  Found {len(available)} open session(s)!")
-            details = "\n".join(available[:10])
-            send_telegram("CEnT-S Seat Available!", details)
-        else:
-            print("  No matching seats available right now.")
-
-        # Wait 60 seconds before the next check, except after the final one
-        if i < CHECKS_PER_RUN - 1:
-            time.sleep(CHECK_INTERVAL)
-
-if __name__ == "__main__":
     def main():
     send_telegram("Test Alert", "Your GitHub Actions CEnT-S bot is connected to Telegram!")
     for i in range(CHECKS_PER_RUN):
