@@ -32,23 +32,27 @@ HEADERS = {
 }
 
 def send_telegram(title, message):
-    """Sends an instant Telegram message via the Bot API."""
+    """Sends an instant Telegram message to one or more comma-separated chat IDs."""
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print("Error: TELEGRAM_TOKEN or TELEGRAM_CHAT_ID secret is missing.")
         return
 
     api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
-        "text": f"🚨 {title}\n\n{message}\n\nCheck now: {URL}",
-        "disable_web_page_preview": True,
-    }
-    try:
-        resp = requests.post(api_url, json=payload, timeout=15)
-        resp.raise_for_status()
-        print("Telegram alert sent successfully.")
-    except requests.RequestException as e:
-        print(f"Failed to send Telegram alert: {e}")
+    chat_ids = [cid.strip() for cid in TELEGRAM_CHAT_ID.split(",") if cid.strip()]
+
+    for chat_id in chat_ids:
+        payload = {
+            "chat_id": chat_id,
+            "text": f"🚨 {title}\n\n{message}\n\nCheck now: {URL}",
+            "disable_web_page_preview": True,
+        }
+        try:
+            resp = requests.post(api_url, json=payload, timeout=15)
+            resp.raise_for_status()
+            print(f"Telegram alert sent to {chat_id}.")
+        except requests.RequestException as e:
+            print(f"Failed to send Telegram alert to {chat_id}: {e}")
+
 
 def check_seats():
     """Fetches the CISIA calendar with 1 retry after 10s on network/DNS errors."""
