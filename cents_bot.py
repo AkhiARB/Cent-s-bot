@@ -115,5 +115,9 @@ def main():
             time.sleep(CHECK_INTERVAL)
 
 if __name__ == "__main__":
+    def main():
+    send_telegram("Test Alert", "Your GitHub Actions CEnT-S bot is connected to Telegram!")
+    for i in range(CHECKS_PER_RUN):
+        
     main()
   
