@@ -1,0 +1,32 @@
+name: CEnT-S Seat Watcher
+
+on:
+  schedule:
+    # Runs every 5 minutes (minimum allowed by GitHub Actions cron)
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Lets you trigger a test run manually
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run CEnT-S seat check
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python cents_bot.py
+        
