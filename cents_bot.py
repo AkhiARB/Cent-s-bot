@@ -98,7 +98,6 @@ def check_seats():
     return available_sessions
 
 def main():
-    send_telegram("Test Alert", "Your GitHub Actions CEnT-S bot is connected to Telegram!")
 
     for i in range(CHECKS_PER_RUN):
         timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
